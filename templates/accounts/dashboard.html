@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | EduGrow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #253451;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #142d55;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            padding: 0 12px 35px;
+        }
+
+        .logo span {
+            color: #62c8ff;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #91a6c6;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #cbd8eb;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin: 5px 0;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #24518a;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 17px;
+            width: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: 35px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px 38px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+            color: #172e53;
+        }
+
+        .topbar p {
+            color: #8995a8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 12px;
+            border: 1px solid #e9edf4;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dcecff;
+            color: #1765b5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+        }
+
+        .profile strong {
+            font-size: 12px;
+            display: block;
+        }
+
+        .profile small {
+            font-size: 10px;
+            color: #8995a8;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(120deg, #1765b5, #25447e);
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            color: #dcecff;
+            line-height: 1.7;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+            color: #1c3153;
+        }
+
+        .section-heading span {
+            color: #8995a8;
+            font-size: 11px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px 18px;
+            border: 1px solid #e9edf4;
+            border-radius: 13px;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(20,45,85,0.07);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .blue { background: #e7f1ff; }
+        .green { background: #e5f8ee; }
+        .orange { background: #fff1e4; }
+        .purple { background: #f0eaff; }
+
+        .card h4 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            color: #8a96a8;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* LOWER SECTION */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .activity {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 38px;
+            height: 38px;
+            background: #e7f1ff;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .activity strong {
+            font-size: 12px;
+        }
+
+        .activity p {
+            font-size: 11px;
+            color: #8a96a8;
+            margin-top: 4px;
+        }
+
+        .notice {
+            padding: 14px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .notice:last-child {
+            border-bottom: none;
+        }
+
+        .notice strong {
+            font-size: 12px;
+        }
+
+        .notice p {
+            font-size: 11px;
+            color: #8a96a8;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .notice-label {
+            display: inline-block;
+            background: #fff2df;
+            color: #c47a20;
+            font-size: 9px;
+            padding: 4px 8px;
+            border-radius: 5px;
+            margin-bottom: 7px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #cbd8eb;
+            text-align: left;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 9px;
+        }
+
+        .logout-btn:hover {
+            background: #24518a;
+            color: white;
+        }
+
+        /* RESPONSIVE */
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: #1765b5;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 1050px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+
+            .sidebar {
+                left: -260px;
+                z-index: 10;
+                transition: 0.3s;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 15px;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                gap: 12px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .profile {
+                padding: 6px;
+            }
+
+            .profile small {
+                display: none;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .card {
+                padding: 15px 12px;
+            }
+
+            .card h4 {
+                font-size: 11px;
+            }
+        }
+
+/* ===== PROFESSIONAL MY COURSES SECTION ===== */
+
+.courses-section {
+    margin: 30px 0;
+}
+
+.courses-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.courses-heading h2 {
+    font-size: 23px;
+    color: #172e53;
+}
+
+.courses-heading p {
+    color: #8995a8;
+    font-size: 12px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.enrolled-course {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 15px;
+    padding: 23px;
+    transition: 0.3s ease;
+}
+
+.enrolled-course:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(20,45,85,0.09);
+    border-color: #d7a94c;
+}
+
+.course-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.course-symbol {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #e7f1ff;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.course-status {
+    background: #e5f8ee;
+    color: #16834a;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.enrolled-course h3 {
+    color: #172e53;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.enrolled-course p {
+    font-size: 13px;
+    color: #8995a8;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.course-duration {
+    border-top: 1px solid #edf0f5;
+    padding-top: 13px;
+    color: #53647d;
+    font-size: 12px;
+}
+
+.empty-courses {
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 15px;
+    padding: 35px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.empty-courses .empty-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty-courses h3 {
+    color: #172e53;
+    margin-bottom: 7px;
+}
+
+.empty-courses p {
+    color: #8995a8;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .courses-heading h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* ===== ATTENDANCE SECTION ===== */
+
+.attendance-section {
+    margin: 35px 0;
+}
+
+.attendance-heading {
+    margin-bottom: 20px;
+}
+
+.attendance-heading h2 {
+    color: #172e53;
+    font-size: 23px;
+}
+
+.attendance-heading p {
+    color: #8995a8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.attendance-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.attendance-card span {
+    color: #8995a8;
+    font-size: 12px;
+}
+
+.attendance-card h3 {
+    color: #172e53;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.attendance-progress-panel {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.attendance-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.attendance-progress-top h3 {
+    color: #172e53;
+    font-size: 15px;
+}
+
+.attendance-progress-top strong {
+    color: #1765b5;
+    font-size: 22px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1765b5, #62c8ff);
+    border-radius: 20px;
+}
+
+.attendance-table-panel {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 23px;
+    overflow: hidden;
+}
+
+.attendance-table-panel h3 {
+    color: #172e53;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.attendance-table th {
+    background: #f5f7fb;
+    color: #65758d;
+    font-size: 11px;
+    text-align: left;
+    padding: 13px;
+}
+
+.attendance-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf0f5;
+    color: #53647d;
+    font-size: 12px;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-present {
+    background: #e5f8ee;
+    color: #16834a;
+}
+
+.status-absent {
+    background: #ffe9e9;
+    color: #d14343;
+}
+
+.status-late {
+    background: #fff1e4;
+    color: #c47a20;
+}
+
+.no-attendance {
+    text-align: center;
+    padding: 30px 15px;
+    color: #8995a8;
+    font-size: 13px;
+}
+
+@media(max-width: 1050px) {
+    .attendance-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .attendance-summary {
+        gap: 10px;
+    }
+
+    .attendance-card {
+        padding: 14px;
+    }
+
+    .attendance-card h3 {
+        font-size: 21px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">Edu<span>Grow.</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="#overview" class="nav-link active">
+            <span class="nav-icon">⌂</span>
+            Overview
+        </a>
+
+        <a href="#courses" class="nav-link">
+            <span class="nav-icon">▣</span>
+            My Courses
+        </a>
+
+        <a href="#attendance" class="nav-link">
+            <span class="nav-icon">◷</span>
+            Attendance
+        </a>
+
+        <a href="{% url 'quiz_list' %}" class="nav-link">
+            <span class="nav-icon">✎</span>
+            Online Quiz
+        </a>
+
+        <a href="{% url 'study_materials' %}" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Study Materials
+        </a>
+
+        <div class="menu-title">OTHER</div>
+
+       <a href="{% url 'notice_list' %}" class="nav-link">
+    Notices & Announcements
+</a>
+
+        <a href="#profile" class="nav-link">
+            <span class="nav-icon">◎</span>
+            My Profile
+        </a>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    ↪ &nbsp; Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="overview">
+
+        <header class="topbar">
+
+            <div style="display:flex;align-items:center;gap:13px;">
+                <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Welcome to your learning space</p>
+                </div>
+            </div>
+
+            <div class="profile" id="profile">
+
+                <div class="avatar">
+                    {{ user.first_name|default:user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>
+                        {{ user.get_full_name|default:user.username }}
+                    </strong>
+                    <small>Student Account</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <span class="welcome-label">STUDENT PORTAL</span>
+
+            <h1>
+                Hello, {{ user.first_name|default:user.username }}! 👋
+            </h1>
+
+            <p>
+                Welcome to EduGrow. Keep learning, stay consistent
+                and take another step towards achieving your goals.
+            </p>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="section-heading">
+            <h3>Learning Overview</h3>
+            <span>Your student workspace</span>
+        </div>
+
+       
+<!-- MY COURSES SECTION -->
+
+<section class="courses-section" id="courses">
+
+    <div class="courses-heading">
+        <div>
+            <h2>My Courses</h2>
+            <p>Continue your learning journey</p>
+        </div>
+
+        <span>{{ total_courses }} Enrolled</span>
+    </div>
+
+    <div class="courses-grid">
+
+        {% for enrollment in enrollments %}
+
+        <div class="enrolled-course">
+
+            <div class="course-top">
+                <div class="course-symbol">📚</div>
+
+                <span class="course-status">
+                    {{ enrollment.get_status_display }}
+                </span>
+            </div>
+
+            <h3>{{ enrollment.course.name }}</h3>
+
+            <p>
+                {{ enrollment.course.description|default:"Explore your course and continue learning with EduGrow." }}
+            </p>
+
+            <div class="course-duration">
+                🕒 Duration: {{ enrollment.course.duration|default:"Not specified" }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-courses">
+            <div class="empty-icon">📖</div>
+
+            <h3>No Courses Enrolled Yet</h3>
+
+            <p>
+                Your assigned courses will appear here.
+                Contact your institute administrator for enrollment.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ATTENDANCE SECTION -->
+
+<section class="attendance-section" id="attendance">
+
+    <div class="attendance-heading">
+        <h2>My Attendance</h2>
+        <p>Track your attendance and class participation.</p>
+    </div>
+
+    <!-- Attendance Summary -->
+
+    <div class="attendance-summary">
+
+        <div class="attendance-card">
+            <span>Total Classes</span>
+            <h3>{{ total_classes }}</h3>
+        </div>
+
+        <div class="attendance-card">
+            <span>Present</span>
+            <h3>{{ present_classes }}</h3>
+        </div>
+
+        <div class="attendance-card">
+            <span>Absent</span>
+            <h3>{{ absent_classes }}</h3>
+        </div>
+
+        <div class="attendance-card">
+            <span>Late</span>
+            <h3>{{ late_classes }}</h3>
+        </div>
+
+    </div>
+
+    <!-- Attendance Percentage -->
+
+    <div class="attendance-progress-panel">
+
+        <div class="attendance-progress-top">
+            <h3>Overall Attendance</h3>
+            <strong>{{ attendance_percentage }}%</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ attendance_percentage }}%;">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Attendance History -->
+
+    <div class="attendance-table-panel">
+
+        <h3>Attendance History</h3>
+
+        <div class="table-scroll">
+
+            <table class="attendance-table">
+
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in attendance_records %}
+
+                    <tr>
+                        <td>{{ record.course.name }}</td>
+
+                        <td>{{ record.date|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if record.status == 'present' %}
+                                <span class="status-badge status-present">
+                                    Present
+                                </span>
+                            {% elif record.status == 'absent' %}
+                                <span class="status-badge status-absent">
+                                    Absent
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-late">
+                                    Late
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ record.remarks|default:"—" }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+                            <div class="no-attendance">
+                                No attendance records available yet.
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- BOTTOM SECTIONS -->
+
+        <div class="bottom-grid">
+
+            <section class="panel">
+
+                <div class="section-heading">
+                    <h3>Quick Activities</h3>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">📚</div>
+                    <div>
+                        <strong>Explore My Courses</strong>
+                        <p>Continue your academic journey.</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">✍️</div>
+                    <div>
+                        <strong>Practice Online Quiz</strong>
+                        <p>Improve your knowledge through practice.</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">📄</div>
+                    <div>
+                        <strong>View Study Materials</strong>
+                        <p>Find notes and useful resources.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <section class="panel" id="notices">
+
+                <div class="section-heading">
+                    <h3>Latest Notices</h3>
+                </div>
+
+                <div class="notice">
+                    <span class="notice-label">Welcome</span>
+                    <strong>Welcome to EduGrow!</strong>
+                    <p>Your student account is ready. Explore your learning dashboard.</p>
+                </div>
+
+                <div class="notice">
+                    <span class="notice-label">Information</span>
+                    <strong>Stay Updated</strong>
+                    <p>Check this section regularly for institute announcements.</p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("show");
+    }
+
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", function() {
+
+            navLinks.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            document.getElementById("sidebar").classList.remove("show");
+
+        });
+    });
+
+</script>
+
+</body>
+</html>

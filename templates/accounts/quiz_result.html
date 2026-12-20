@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result | EduGrow</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #253451;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 45px 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+        }
+
+        .result-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #172e53;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8290a5;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 10px solid #dceaff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .score-circle h2 {
+            font-size: 32px;
+            color: #1765b5;
+        }
+
+        .score-circle span {
+            font-size: 12px;
+            color: #8290a5;
+        }
+
+        .score-details {
+            background: #f5f8fd;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .message {
+            color: #1765b5;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1765b5;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 5px;
+        }
+
+        .btn-secondary {
+            background: #edf3fb;
+            color: #1765b5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="result-card">
+
+        <div class="result-icon">🏆</div>
+
+        <h1>Quiz Completed!</h1>
+
+        <p class="subtitle">
+            Great effort! Here is your quiz performance.
+        </p>
+
+        <h2>{{ quiz.title }}</h2>
+
+        <div class="score-circle">
+            <h2>{{ percentage }}%</h2>
+            <span>Your Score</span>
+        </div>
+
+        <div class="score-details">
+            <p><strong>Marks Obtained:</strong> {{ score }}</p>
+            <p><strong>Total Marks:</strong> {{ total_marks }}</p>
+            <p><strong>Percentage:</strong> {{ percentage }}%</p>
+        </div>
+
+        <div class="message">
+            {% if percentage >= 80 %}
+                Excellent! Outstanding performance! 🌟
+            {% elif percentage >= 50 %}
+                Good job! Keep practising! 👍
+            {% else %}
+                Don't give up! Practice makes you better. 💪
+            {% endif %}
+        </div>
+
+        <a href="{% url 'quiz_list' %}" class="btn">
+            Try Another Quiz
+        </a>
+
+        <a href="{% url 'student_dashboard' %}" class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

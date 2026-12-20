@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | EduGrow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f7fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 55px rgba(20, 45, 90, 0.12);
+        }
+
+        .left-panel {
+            background: linear-gradient(145deg, #102d62, #1765b5);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 65px;
+        }
+
+        .logo span {
+            color: #70d6ff;
+        }
+
+        .left-panel h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .left-panel p {
+            color: #d5e5fa;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .benefits {
+            margin-top: 35px;
+        }
+
+        .benefit {
+            margin: 17px 0;
+            color: #e5efff;
+            font-size: 14px;
+        }
+
+        .benefit span {
+            color: #70d6ff;
+            margin-right: 10px;
+        }
+
+        .right-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            font-size: 30px;
+            color: #142d55;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8491a5;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #34445f;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            background: #fbfcff;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #2878d0;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(40,120,208,0.09);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #1765b5;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #1765b5;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #10477f;
+            transform: translateY(-2px);
+        }
+
+        .register-text {
+            text-align: center;
+            color: #78869a;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .register-text a {
+            color: #1765b5;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            background: #fff0f0;
+            color: #c0392b;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 30px;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .left-panel h1 {
+                font-size: 30px;
+            }
+
+            .benefits {
+                margin-top: 15px;
+            }
+
+            .right-panel {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <div class="logo">Edu<span>Grow.</span></div>
+
+        <h1>Welcome Back to Your Learning Journey!</h1>
+
+        <p>
+            Continue learning, explore new opportunities
+            and move one step closer to achieving
+            your academic goals.
+        </p>
+
+        <div class="benefits">
+
+            <div class="benefit">
+                <span>✓</span> Access your student dashboard
+            </div>
+
+            <div class="benefit">
+                <span>✓</span> Track your attendance and progress
+            </div>
+
+            <div class="benefit">
+                <span>✓</span> Explore quizzes and study materials
+            </div>
+
+            <div class="benefit">
+                <span>✓</span> Stay updated with notices
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <h2 class="form-heading">Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue your EduGrow experience.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="field">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login to Account →
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+
+    }
+</script>
+
+</body>
+</html>

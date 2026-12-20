@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices | EduGrow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #253451;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1765b5;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #1765b5;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            color: #172e53;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #8290a5;
+            font-size: 14px;
+        }
+
+        .notice-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.04);
+            border-left: 4px solid #1765b5;
+            transition: 0.3s;
+        }
+
+        .notice-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 25px rgba(0,0,0,0.07);
+        }
+
+        .notice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .notice-tag {
+            background: #edf4ff;
+            color: #1765b5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .notice-date {
+            color: #9aa6b7;
+            font-size: 12px;
+        }
+
+        .notice-card h2 {
+            font-size: 19px;
+            color: #172e53;
+            margin-bottom: 10px;
+        }
+
+        .notice-description {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #718096;
+            white-space: pre-line;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #8290a5;
+        }
+
+        .empty h2 {
+            color: #172e53;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .notice-card {
+                padding: 20px;
+            }
+
+            .notice-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduGrow.</div>
+    <a href="{% url 'student_dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Notices & Announcements 📢</h1>
+        <p>Stay updated with the latest announcements from EduGrow.</p>
+    </div>
+
+    {% if notices %}
+
+        {% for notice in notices %}
+
+            <div class="notice-card">
+
+                <div class="notice-top">
+                    <span class="notice-tag">📢 Official Notice</span>
+
+                    <span class="notice-date">
+                        {{ notice.created_at|date:"d M Y, h:i A" }}
+                    </span>
+                </div>
+
+                <h2>{{ notice.title }}</h2>
+
+                <p class="notice-description">{{ notice.description }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <div style="font-size:45px; margin-bottom:15px;">📭</div>
+            <h2>No Notices Available</h2>
+            <p>There are no new announcements at the moment.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

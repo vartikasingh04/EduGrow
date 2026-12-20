@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ quiz.title }} | EduGrow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #253451;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #1765b5;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .quiz-header {
+            background: linear-gradient(120deg, #1765b5, #25447e);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .quiz-header h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-header p {
+            color: #dcecff;
+            font-size: 13px;
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid #e9edf4;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+        }
+
+        .question-number {
+            color: #1765b5;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .question-card h3 {
+            color: #172e53;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e5eaf2;
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .option:hover {
+            background: #f1f6ff;
+            border-color: #1765b5;
+        }
+
+        .option input {
+            accent-color: #1765b5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #1765b5;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #124e91;
+        }
+
+        @media(max-width: 600px) {
+            .quiz-header {
+                padding: 23px;
+            }
+
+            .question-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'quiz_list' %}" class="back">
+        ← Back to Quizzes
+    </a>
+
+    <div class="quiz-header">
+        <h1>{{ quiz.title }}</h1>
+
+        <p>
+            {{ quiz.course.name }} |
+            {{ questions.count }} Questions
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <div class="question-card">
+
+            <div class="question-number">
+                QUESTION {{ forloop.counter }}
+                | {{ question.marks }} MARKS
+            </div>
+
+            <h3>{{ question.question_text }}</h3>
+
+            <label class="option">
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="A">
+                {{ question.option_a }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="B">
+                {{ question.option_b }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="C">
+                {{ question.option_c }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="D">
+                {{ question.option_d }}
+            </label>
+
+        </div>
+
+        {% empty %}
+
+        <div class="question-card">
+            No questions have been added to this quiz yet.
+        </div>
+
+        {% endfor %}
+
+        {% if questions %}
+        <button type="submit" class="submit-btn">
+            Submit Quiz
+        </button>
+        {% endif %}
+
+    </form>
+
+</div>
+
+</body>
+</html>
